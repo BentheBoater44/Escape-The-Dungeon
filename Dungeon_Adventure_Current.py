@@ -565,7 +565,7 @@ dungeon = {
             },
         "objects" : {
             "figure" : {
-                "examine" : "YOU LOOK INTO THE OCCUPIED CELL. IF THE FIGURE HAS NOTICED YOU, THEY CLEARLY DO NOT CARE. NO MATTER WHAT YOU, DO THEY SHOW NO INTEREST WHATSOEVER."
+                "examine" : "YOU LOOK INTO THE OCCUPIED CELL. IF THE FIGURE HAS NOTICED YOU, THEY CLEARLY DO NOT CARE. NO MATTER WHAT YOU DO, THEY SHOW NO INTEREST WHATSOEVER."
                 },
             },
         "items" : {},
@@ -586,7 +586,7 @@ dungeon = {
         },
     "detention_junction" : {
         "name" : "THE DETENTION BLOCK JUNCTION.",
-        "desc" : "YOU ARE AT A JUNCTION WITH PASSAGES IN FOUR DIRECTIONS. THE WESTERN PASSAGE IS BLOCKED BY A HIGH TECH DOOR UNLOCKED WITH A KEYCARD.",
+        "desc" : "YOU ARE AT A JUNCTION WITH PASSAGES IN FOUR DIRECTIONS. THE WESTERN PASSAGE IS BLOCKED BY A HIGH TECH DOOR UNLOCKED WITH A PINCODE.",
         "visited" : False,
         "exits" : {"s" : "west_cell_corridor",
                    "e" : "torture_room",
@@ -969,7 +969,8 @@ dungeon = {
         "visited" : False,
         "exits" : {"w" : "tight_corridor",
                    "s" : "workshop",
-                   "e" : "guard_office_1"},
+                   "e" : "guard_office_1",
+                   "n" : "translator_room"},
         "objects" : {},
         "items" : {},
         },
@@ -1927,6 +1928,9 @@ while True:
 
         if current_room == "pigeon_room" and sky_truth_discovered == True:
             typing("\nTHE SKYLIGHT IS FLICKERING SLIGHTLY.")
+
+
+
 
 
 
