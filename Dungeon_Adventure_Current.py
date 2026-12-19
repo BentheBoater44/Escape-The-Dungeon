@@ -16,12 +16,15 @@ def typing(text):
         wrapped_lines = textwrap.wrap(paragraph, width=wrap_width)
 
         for line in wrapped_lines:
-            for character in line:
-                sys.stdout.write(character)
+            if quick_type == False:
+                for character in line:
+                    sys.stdout.write(character)
+                    sys.stdout.flush()
+                    time.sleep(0.01005)
+                sys.stdout.write("\n")
+            else:
+                sys.stdout.write(line + "\n")
                 sys.stdout.flush()
-                time.sleep(0.01005)
-            sys.stdout.write("\n")
-
 score = 0                                       #Scoring
 secrets = 0
 discoveries = []
@@ -97,6 +100,7 @@ left_dig_site = False
 fixing_gen = False
 warden_count = -1
 sky_truth_discovered = False
+quick_type = False
 
 devlit = False
 devmode = False
@@ -1590,7 +1594,7 @@ def power_rooms():
     dungeon["pantry"]["dark"] = False
     dungeon["vice_room"]["dark"] = False
                                                 #Help command
-Help = "IN THIS GAME YOU MUST ESCAPE THE DUNGEON. USE ONE OR TWO WORD COMMANDS TO NAVIGATE THE GAME. YOU CAN MOVE IN FOUR DIRECTIONS: NORTH, EAST, SOUTH AND WEST. USE THE FIRST LETTER OF THESE WORDS AS SHOWN IN THE LIST OF VALID COMMANDS BELOW. IF YOU FORGET THESE COMMANDS, TYPE HELP TO BRING UP THIS TEXT AGAIN.\n\nVALID COMMANDS:\n\n>N\n>S\n>E\n>W\n>U\n>D\n\n>GET\n>DROP\n>EXAMINE\n>INVENTORY\n>HELP\n>QUIT\n>LOOK\n>LIGHT\n>OPEN\n>OBJECTS\n>ITEMS\nEXITS\n>SAVE\n>LOAD\n>HIDE\n\nFOLLOW COMMANDS SUCH AS 'GET', 'DROP', 'EXAMINE', AND 'OPEN' WITH A NOUN OR ITEM YOU WISH TO USE.\nUSE 'Y' AND 'N' AS YES AND NO. \nIF YOU WISH TO KNOW WHICH OBJECTS IN A ROOM ARE INTERACTABLE, USE 'OBJECTS'. IF YOU WISH TO KNOW WHICH ITEMS YOU CAN PICK UP IN A ROOM, USE 'ITEMS'. IF YOU WISH TO KNOW WHICH EXITS ARE CURRENTLY IN THE ROOM, USE 'EXITS'.\nUSE 'SAVE' AND 'LOAD' ALONG WITH A FILE NAME TO MANAGE SAVE GAMES. 'LIST SAVE' CAN BE USED TO LIST ALL SAVE GAMES.\n\n'DROP' IS USED AS A SUBSTITUTE FOR 'USE' IN MANY CASES. E.G. 'DROP VINYL' TO PLAY IT.\n\nNOT EVERYTHING IN THE DUNGEON IS AS IT FIRST SEEMS,\nYOU MUST THINK AND OBSERVE CAREFULLY IF YOU WISH TO ESCAPE."
+Help = "IN THIS GAME YOU MUST ESCAPE THE DUNGEON. USE ONE OR TWO WORD COMMANDS TO NAVIGATE THE GAME. YOU CAN MOVE IN FOUR DIRECTIONS: NORTH, EAST, SOUTH AND WEST. USE THE FIRST LETTER OF THESE WORDS AS SHOWN IN THE LIST OF VALID COMMANDS BELOW. IF YOU FORGET THESE COMMANDS, TYPE HELP TO BRING UP THIS TEXT AGAIN.\n\nVALID COMMANDS:\n\n>N\n>S\n>E\n>W\n>U\n>D\n\n>GET\n>DROP\n>EXAMINE\n>INVENTORY\n>HELP\n>QUIT\n>LOOK\n>LIGHT\n>OPEN\n>OBJECTS\n>ITEMS\nEXITS\n>SAVE\n>LOAD\n>HIDE\n\nFOLLOW COMMANDS SUCH AS 'GET', 'DROP', 'EXAMINE', AND 'OPEN' WITH A NOUN OR ITEM YOU WISH TO USE.\nUSE 'Y' AND 'N' AS YES AND NO. \nIF YOU WISH TO KNOW WHICH OBJECTS IN A ROOM ARE INTERACTABLE, USE 'OBJECTS'. IF YOU WISH TO KNOW WHICH ITEMS YOU CAN PICK UP IN A ROOM, USE 'ITEMS'. IF YOU WISH TO KNOW WHICH EXITS ARE CURRENTLY IN THE ROOM, USE 'EXITS'.\nUSE 'SAVE' AND 'LOAD' ALONG WITH A FILE NAME TO MANAGE SAVE GAMES. 'LIST SAVE' CAN BE USED TO LIST ALL SAVE GAMES.\nTYPE 'QUICKTYPE' TO TOGGLE BETWEEN SCROLLING TEXT AND PRINTED TEXT.\n\n'DROP' IS USED AS A SUBSTITUTE FOR 'USE' IN MANY CASES. E.G. 'DROP VINYL' TO PLAY IT.\n\nNOT EVERYTHING IN THE DUNGEON IS AS IT FIRST SEEMS,\nYOU MUST THINK AND OBSERVE CAREFULLY IF YOU WISH TO ESCAPE."
 
 initial_dungeon = copy.deepcopy(dungeon)
 initial_master_items = copy.deepcopy(master_items)
@@ -2024,6 +2028,8 @@ while True:
             action = "examine"
         if target in ["computer", "pc", "device", "computers", "pcs", "devices", "laptop", "laptops"] and current_room in ["monitor_room", "guard_office_3"]:
             typing("YOU CANNOT INTERACT WITH THAT.")
+        if target in ["disc", "disk"]:
+            target = "vinyl"
 
         if action == "use":                                              #Use redirector
             if target in ["pin", "pincode", "code"]:
@@ -3192,11 +3198,21 @@ while True:
             else:
                 typing("WHAT ARE YOU HIDING FROM? YOU DON'T NEED TO.")
 
+        elif action == "quicktype":
+            if quick_type == False:
+                quick_type = True
+                typing("TEXT WILL NOW BE PRINTED.")
+            else:
+                quick_type = False
+                typing("TEXT WILL NOW SCROLL.")
+
         elif command == "dev_imacheater_mode":                                 #Devcommands
-
-            typing("DEVELPOER MODE ACTIVE - USE WITH CAUTION. THIS WILL SPOIL THE GAME IF USED INCORRECTLY!")
-            devmode = True
-
+            if devmode == False:
+                typing("DEVELPOER MODE ACTIVE - USE WITH CAUTION. THIS WILL SPOIL THE GAME IF USED INCORRECTLY!")
+                devmode = True
+            else:
+                typing("DEVELPOER MODE DEACTIVATED!")
+                devmode = False
         elif action == "tp" and devmode == True:
             if target in dungeon:
                 if target == current_room:
