@@ -419,7 +419,7 @@ master_items = {
 dungeon = {
     "cell" : {
         "name" : "THE CELL.",
-        "desc" : "YOU ARE IN A DARK AND GLOOMY CELL. THERE IS MOULD AND ALGAE GROWING ON THE CEILING AND PAINT IS PEELING OFF THE WALLS. THERE IS A LOCKED DOOR OF STEEL BARS NORTH OF YOU. THERE IS A MANKY BED IN THE ROOM AS WELL AS A MAHOGANY CHEST OF DRAWERS WITH BRASS HANDLES. A DISTINCT SMELL OF ROTTING LINGERS IN THE ROOM.",
+        "desc" : "YOU ARE IN A DARK AND GLOOMY CELL. THERE IS MOULD AND ALGAE GROWING ON THE CEILING AND PAINT IS PEELING OFF THE WALLS. THERE IS A DOOR OF STEEL BARS NORTH OF YOU. THERE IS A MANKY BED IN THE ROOM AS WELL AS A MAHOGANY CHEST OF DRAWERS WITH BRASS HANDLES. A DISTINCT SMELL OF ROTTING LINGERS IN THE ROOM.",
         "visited" : False,
         "exits" : {},
         "blocked_exits" : {
@@ -576,7 +576,7 @@ dungeon = {
         },
     "decent_cell" : {
         "name" : "THE DECENT CELL.",
-        "desc" : "YOU ARE IN A DECENTLY CLEAN AND TIDY CELL IN CONTRAST TO YOUR OWN. THE BED IS WELL MADE AND THE ROOM IS BRIGHTLY LIT. ON THE FLOOR THERE IS A PAPER NOTE WITH UNIDENTIFIED SCRIBBLES ALL OVER IT.",
+        "desc" : "YOU ARE IN A DECENTLY CLEAN AND TIDY CELL IN CONTRAST TO YOUR OWN. THE BED IS WELL MADE AND THE ROOM IS BRIGHTLY LIT.",
         "visited" : False,
         "exits" : {"n" : "west_cell_corridor"},
         "objects" : {},
@@ -821,7 +821,7 @@ dungeon = {
 
     "bathroom_broken" : {
         "name" : "THE BROKEN BATHROOM.",
-        "desc" : "YOU ARE IN WHAT USED TO BE A FUNCTIONING BATHROOM WITH WHITE MARBLE TILES ON THE WALLS AND FLOOR BEFORE IT WAS COMPLETELY WRECKED IN SOME KIND OF FRENZY INVOLVING SHOVELS, PICKAXES, POSSIBLY DYNAMYTE AND LOTS OF DIRT, MUD AND ROCK.",
+        "desc" : "YOU ARE IN WHAT USED TO BE A FUNCTIONING BATHROOM WITH WHITE MARBLE TILES ON THE WALLS AND FLOOR BEFORE IT WAS COMPLETELY WRECKED IN SOME KIND OF FRENZY INVOLVING SHOVELS, PICKAXES, POSSIBLY DYNAMITE AND LOTS OF DIRT, MUD AND ROCK.",
         "visited" : False,
         "exits" : {"w" : "bath_tunnel",
                    "e" : "bathroom",
@@ -981,7 +981,7 @@ dungeon = {
 
     "workshop" : {
         "name" : "THE WORKSHOP.",
-        "desc" : "YOU ARE IN A WARM, WELL USED WORKSHOP WITH WORKBENCHES, ANVILS AND FORGES ALL OVER THE ROOM. AMONGST ALL THE EQUIPMENT AND CLUTTER, YOU CAN SEE A PIT AT THE END OF THE ROOM WITH A ROPE LADDER DESENDING IN. TO THE EAST THERE IS A RUSTY STEEL DOOR SCREWED ONTO THE WALL.",
+        "desc" : "YOU ARE IN A WARM, WELL USED WORKSHOP WITH WORKBENCHES, ANVILS AND FORGES ALL OVER THE ROOM. AMONGST ALL THE EQUIPMENT AND CLUTTER, YOU CAN SEE A PIT AT THE END OF THE ROOM WITH A ROPE LADDER DESCENDING IN. TO THE EAST THERE IS A RUSTY STEEL DOOR SCREWED ONTO THE WALL.",
         "visited" : False,
         "exits" : {"n": "dull_room",
                    "d" : "storage_pit"},
@@ -1009,7 +1009,7 @@ dungeon = {
         "dark" : True,
         "name" : "THE VICE ROOM.",
         "desc" : "IT IS TOO DARK TO SEE ANYTHING.",
-        "desc_lit" : "YOU ARE IN AN INCREDIBLY SMALL ROOM, FILLED WITH CARDBOARD CRATES AND PLACED PRECARIOUSLY ON TOP OF ONE PILE IS A LARGE STEEL VICE.",
+        "desc_lit" : "YOU ARE IN AN INCREDIBLY SMALL ROOM, FILLED WITH CARDBOARD CRATES.",
         "visited" : False,
         "exits" : {"w" : "workshop"},
         "objects" : {
@@ -1695,6 +1695,8 @@ while True:
             discover(40,False,"THE MUSIC LOVER  -  GET THE VINYL IN RETURN FOR HELPING THE GUARD")
             guard_water_count = 0
 
+
+
         if "pincode" in inventory:
             inventory.remove("pincode")
 
@@ -1958,12 +1960,15 @@ while True:
         else:
             target = ""
 
+        if "instructions" in dungeon[current_room]["items"] or "instructions" in inventory:
+            if target in ["sheet", "paper"]:
+                target == "instructions"
 
         if current_room == "warden_room":                            #warden exceptions
             if target == "warden":
                 if action in ["examine", "ex", "x", "inspect", "read", "check", "search"]:
                     action = "examine"
-                elif action in ["attack", "fight", "assult", "assail", "hurt", "batter", "bust", "beat", "kill", "murder", "strike", "hit"]:
+                elif action in ["attack", "fight", "assult", "assail", "hurt", "batter", "bust", "beat", "kill", "murder", "strike", "hit", "slaughter", "maim", "eliminate"]:
                     if "pot" in inventory or "pot" in dungeon[current_room]["items"]:
                         typing("YOU SEIZE YOUR CHAMBER POT AND THROW IT DIRECTLY AT THE WARDEN'S HEAD! HE FREEZES IN TERROR AND THE POT STRIKES HIM, SHATTERING BOTH ITSELF AND THE WARDEN")
                         time.sleep(2)
@@ -2021,6 +2026,8 @@ while True:
             target = "plants"
         if target in ["rock", "pebble", "boulder", "pebbles", "boulders"]:
             target = "rocks"
+        if target == "bird":
+            target = "pigeon"
 
         if target in ["control"] and current_room == "generator_room":
             target = "panel"
@@ -2086,15 +2093,13 @@ while True:
             action = "examine"
             target = "panel"
                                                                         #Uninteractable objects:
-        if target in ["sheet", "bedsheet", "sheets", "bedsheets", "stains", "poster", "torch", "torches", "equipment", "stream","plastic","scraps",]:
-            if target in dungeon[current_room]["objects"]:
-                typing("YOU CANNOT INTERACT WITH THAT.")
-            else:
-                typing("I SEE NO " + target.upper() + " HERE!  ARE YOU SURE YOU ARE USING THE CORRECT NAME?")
-                continue
+        if target in ["sheet", "bedsheet", "sheets", "bedsheets", "stains", "poster", "torch", "torches", "equipment", "stream","plastic","scraps", "pole", "bench", "benches"] and current_room != "grim_cell":
+            typing("YOU CANNOT INTERACT WITH THAT.")
+            continue
 
         if action in ["throw", "use", "hurl", "fling", "chuck", "launch", "bowl",] and target in ["pot", "chamber"] and "pot" in inventory:
             typing("THE WARDEN ISN'T HERE!")
+            continue
 
         if target in ["pipes", "pipe"]:
             if current_room in ["water_room", "boiler_room"]:
@@ -2107,7 +2112,9 @@ while True:
             action = "examine"
             target = "tank"
 
-
+        if target == "door" and current_room == "east_cell_corridor":
+            typing("IT WON'T BUDGE.")
+            continue
 
         if target == "door" and current_room == "boiler_room":
             typing("IT IS ALREADY OPEN!")
@@ -2201,6 +2208,15 @@ while True:
                 typing("TRY 'LIGHT LIGHTER' INSTEAD.")
             else:
                 typing("YOU CAN'T FILL THAT.")
+
+        elif action in ["kill","murder","slaughter","maim", "attack", "hurt", "fight", "assult", "assail", "hit", "batter", "bust", "beat", "defeat", "eliminate"]:
+            if target in dungeon[current_room]["items"] or target in dungeon[current_room]["objects"] or target in inventory:
+                if target == "pigeon":
+                    typing("ABSOLUTELY NOT.\n YOU MONSTER.")
+                if target in ["thugs", "men", "prisoners", "prisoner", "thug", "man", "guy", "lad", "escapee", "guys", "lads", "escapees", "guard", "guards", "builder", "digger", "diggers", "miner", "miners"]:
+                    typing("UH, I'M NOT SURE THAT'S A GOOD PLAN.")
+            else:
+                typing(f"I SEE NO {target.upper()} HERE!")
 
         elif action in ["drink", "consume", "chug", "swallow", "eat"]:                #consume
             if target in inventory or target in dungeon[current_room]["objects"] or target in dungeon[current_room]["items"]:
@@ -2568,7 +2584,7 @@ while True:
                     dungeon["pigeon_room"]["objects"]["grate"]["examine"] =  "IT IS A SMALL METAL GRATE THROUGH WHICH YOU CAN SEE FAKE SUNLIGHT POURING IN. YOU COULD'VE BEEN TRICKED THAT IT WAS REAL EARLIER."
                 #-----------------------------------------------------------------
                 #generator exeption-----------------------------------------------
-                if target == "panel":
+                if target == "panel" and current_room == "generator_room":
                     if switch_active == False:
                         typing(dungeon[current_room]["objects"]["panel"]["examine"])
                         typing("DO YOU WANT TO TRY TO FIX THE GENERATOR? Y/N")
@@ -2921,8 +2937,8 @@ while True:
                     typing("I SEE NO " + target.upper() + " HERE!  ARE YOU SURE YOU ARE USING THE CORRECT NAME?")
                     continue
 
-
-        elif action in ["drop", "discard", "leave", "place", "toss", "dump", "insert"]: #Drop Command
+                                                                                    #Drop Command
+        elif action in ["drop", "discard", "leave", "place", "toss", "dump", "insert", "input"]:
             if target == "":
                 typing("WHAT DO YOU WANT TO DROP?")
                 continue
